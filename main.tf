@@ -69,7 +69,6 @@ module "iam_assumable_roles" {
 }
 
 # Attach created users to a AWS IAM group, with several policies
-#tfsec:ignore:aws-iam-enforce-group-mfa
 module "iam_group_admins_with_policies" {
   source = "github.com/terraform-aws-modules/terraform-aws-iam.git//modules/iam-group-with-policies?ref=617f4cbaef43e437233468dbeb743acf4069894e" #v5.46.0
   name   = "superadmins"
@@ -127,7 +126,6 @@ data "aws_iam_policy_document" "assume_role" {
 
 # AWS IAM Policy Document for Force MFA, as taken from:
 # https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_my-sec-creds-self-manage.html
-#tfsec:ignore:aws-iam-no-policy-wildcards
 data "aws_iam_policy_document" "force_mfa" {
   version = "2012-10-17"
 
